@@ -1,0 +1,1 @@
+SELECT public.bootstrap_admin_pertama('ismail2807011@gmail.com', 'Muhamad Ismail');
