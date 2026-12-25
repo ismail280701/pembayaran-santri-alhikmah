@@ -7,8 +7,8 @@
 // ============================================================================
 
 export const APP_CONFIG = {
-  SUPABASE_URL: 'https://GANTI-DENGAN-PROJECT-REF.supabase.co',
-  SUPABASE_ANON_KEY: 'GANTI-DENGAN-SUPABASE-ANON-PUBLIC-KEY',
+  SUPABASE_URL: 'https://spnxvonqepfqldjhfiqo.supabase.co',
+  SUPABASE_ANON_KEY: 'sb_publishable_U25hVlfEzuCzL9IpepsYLg_7Y8oO-oy',
   APP_VERSION: '1.0.0',
   TIMEZONE: 'Asia/Jakarta',
   CURRENCY: 'IDR',
