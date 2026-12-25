@@ -1,1 +1,231 @@
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#071B3A" />
+  <meta name="description" content="Sistem Pembayaran Santri — Manajemen Keuangan & Buku Pembayaran Pesantren Berbasis Cloud." />
+  <title>Sistem Pembayaran Santri</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/icon-192.svg" />
+  <link rel="apple-touch-icon" href="./assets/icons/icon-192.svg" />
+
+  <!-- Tipografi Modern Bersih -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheets Modular -->
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/theme.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+  <link rel="stylesheet" href="./css/print.css" media="print" />
+</head>
+<body class="galaxy-body">
+  <!-- Latar Belakang Galaxy Halus -->
+  <div class="galaxy-bg" aria-hidden="true">
+    <div class="galaxy-stars"></div>
+    <div class="galaxy-orbit orbit-1"></div>
+    <div class="galaxy-orbit orbit-2"></div>
+    <div class="galaxy-glow glow-top"></div>
+    <div class="galaxy-glow glow-bottom"></div>
+  </div>
+
+  <!-- Indikator Koneksi Internet -->
+  <div id="connection-banner" class="connection-banner hidden" role="status" aria-live="polite">
+    <span class="dot-offline"></span>
+    <span>Koneksi internet terputus. Beberapa fitur membutuhkan koneksi aktif ke Supabase.</span>
+  </div>
+
+  <!-- HALAMAN AUTENTIKASI (LOGIN & AKTIVASI AKUN) -->
+  <section id="auth-view" class="auth-wrapper">
+    <div class="auth-card glass-panel animate-fade-scale">
+      <div class="auth-brand">
+        <img src="./assets/icons/logo-pesantren.svg" alt="Logo Pesantren" class="auth-logo" />
+        <div>
+          <h1 id="auth-pesantren-name">Sistem Pembayaran Santri</h1>
+          <p class="text-gold-soft">Digitalisasi Administrasi Keuangan Pesantren</p>
+        </div>
+      </div>
+
+      <div id="config-warning-box" class="alert-box alert-warning hidden">
+        <strong>Konfigurasi Supabase Belum Diisi!</strong>
+        <p>Buka file <code>js/config.js</code> lalu isi <code>SUPABASE_URL</code> dan <code>SUPABASE_ANON_KEY</code> sesuai panduan instalasi.</p>
+      </div>
+
+      <!-- Tab Login / Aktivasi -->
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab active" data-auth-tab="login">Masuk Akun</button>
+        <button type="button" class="auth-tab" data-auth-tab="activate">Aktivasi Kode Undangan</button>
+      </div>
+
+      <!-- Form Login -->
+      <form id="login-form" class="auth-form">
+        <div class="form-group">
+          <label for="login-email">Email Terdaftar</label>
+          <input type="email" id="login-email" required autocomplete="email" placeholder="contoh@pesantren.sch.id" />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Kata Sandi</label>
+          <div class="input-password-wrap">
+            <input type="password" id="login-password" required autocomplete="current-password" placeholder="Masukkan kata sandi" />
+            <button type="button" class="btn-icon-inline toggle-pw" data-target="login-password" aria-label="Tampilkan sandi">👁</button>
+          </div>
+        </div>
+        <button type="submit" id="btn-login" class="btn btn-gold btn-block ripple">
+          <span>Masuk ke Sistem</span>
+        </button>
+      </form>
+
+      <!-- Form Aktivasi Akun Baru dengan Kode Undangan -->
+      <form id="activate-form" class="auth-form hidden">
+        <div class="form-group">
+          <label for="act-code">Kode Aktivasi dari Admin</label>
+          <input type="text" id="act-code" required placeholder="Contoh: INV-2026-XXXX" />
+        </div>
+        <div class="form-group">
+          <label for="act-email">Email</label>
+          <input type="email" id="act-email" required placeholder="Email sesuai undangan" />
+        </div>
+        <div class="form-group">
+          <label for="act-password">Buat Kata Sandi Baru (Min. 6 karakter)</label>
+          <input type="password" id="act-password" required minlength="6" placeholder="Minimal 6 karakter" />
+        </div>
+        <button type="submit" id="btn-activate" class="btn btn-gold btn-block ripple">
+          <span>Aktifkan &amp; Masuk</span>
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        <span class="badge-pill">Zona Waktu: Asia/Jakarta (WIB)</span>
+        <span class="badge-pill">Mata Uang: IDR</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHELL UTAMA APLIKASI (SETELAH LOGIN) -->
+  <div id="app-shell" class="app-shell hidden">
+    <!-- Sidebar Permanen (Desktop) / Drawer (Tablet & HP) -->
+    <aside id="app-sidebar" class="sidebar glass-panel" aria-label="Menu Navigasi">
+      <div class="sidebar-header">
+        <img id="sidebar-logo" src="./assets/icons/logo-pesantren.svg" alt="Logo" class="sidebar-logo" />
+        <div class="sidebar-title-wrap">
+          <strong id="sidebar-pesantren-name">BayarSantri</strong>
+          <small id="sidebar-role-badge" class="role-chip">Memuat...</small>
+        </div>
+        <button type="button" id="btn-close-sidebar" class="btn-icon-ghost mobile-only" aria-label="Tutup Menu">✕</button>
+      </div>
+
+      <div class="sidebar-scroll">
+        <div id="sidebar-favorites" class="sidebar-section hidden">
+          <div class="sidebar-section-label">★ Menu Favorit</div>
+          <nav id="nav-favorites" class="nav-list"></nav>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-section-label">Menu Utama</div>
+          <nav id="nav-main" class="nav-list"></nav>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button type="button" id="btn-install-pwa" class="btn btn-outline-gold btn-sm btn-block hidden">
+          📲 Pasang Aplikasi (PWA)
+        </button>
+        <div class="sidebar-status-line">
+          <span class="status-dot online" id="sidebar-supabase-dot"></span>
+          <span id="sidebar-version">v1.0.0 • Cloud</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Backdrop Sidebar Mobile -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop hidden"></div>
+
+    <!-- Area Konten Utama -->
+    <div class="main-wrapper">
+      <!-- Topbar -->
+      <header class="topbar glass-panel">
+        <div class="topbar-left">
+          <button type="button" id="btn-toggle-sidebar" class="btn-icon-ghost" aria-label="Buka Menu">☰</button>
+          <div class="topbar-search">
+            <span class="search-icon">🔍</span>
+            <input type="search" id="global-search-input" placeholder="Cari santri, NIS, NIK, atau nomor transaksi..." autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" id="btn-quick-qr" class="btn btn-outline-gold btn-sm ripple" title="Scan QR Santri">
+            📷 <span class="hide-sm">Scan QR</span>
+          </button>
+
+          <button type="button" id="btn-notif-bell" class="btn-icon-ghost notif-btn" aria-label="Notifikasi">
+            🔔
+            <span id="notif-badge" class="notif-badge hidden">0</span>
+          </button>
+
+          <div class="user-menu-wrap">
+            <button type="button" id="btn-user-menu" class="user-pill">
+              <div class="user-avatar" id="topbar-avatar">S</div>
+              <div class="user-meta hide-sm">
+                <strong id="topbar-user-name">Pengguna</strong>
+                <small id="topbar-user-role">-</small>
+              </div>
+              <span class="hide-sm">▾</span>
+            </button>
+            <div id="user-dropdown" class="dropdown-menu glass-panel hidden">
+              <button type="button" class="dropdown-item" data-nav="profil">👤 Profil &amp; Preferensi</button>
+              <button type="button" class="dropdown-item" data-nav="bantuan">❓ Pusat Bantuan</button>
+              <button type="button" class="dropdown-item" data-nav="kesehatan">🩺 Kesehatan Sistem</button>
+              <hr class="dropdown-divider" />
+              <button type="button" id="btn-logout" class="dropdown-item text-danger">🚪 Keluar</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Konten Halaman Dinamis -->
+      <main id="main-content" class="main-content">
+        <!-- Diisi dinamis oleh js/app.js -->
+      </main>
+    </div>
+
+    <!-- Bottom Navigation (Khusus HP < 768px) -->
+    <nav id="bottom-nav" class="bottom-nav glass-panel" aria-label="Navigasi Bawah HP">
+      <!-- Diisi dinamis sesuai role -->
+    </nav>
+  </div>
+
+  <!-- Modal & Bottom Sheet Global -->
+  <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div id="modal-box" class="modal-box glass-panel">
+      <div class="modal-header">
+        <h3 id="modal-title">Judul Modal</h3>
+        <button type="button" id="modal-close" class="btn-icon-ghost" aria-label="Tutup">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notifikasi -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Area Cetak Khusus Printer Buku Pembayaran -->
+  <section id="print-area" class="print-only" aria-hidden="true"></section>
+
+  <!-- Library Eksternal Ringan (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
+
+  <!-- Entry Point Aplikasi Modular -->
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
