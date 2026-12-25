@@ -1,1 +1,80 @@
 
+/* ==========================================================================
+   print.css — Pencetakan Langsung ke Buku Pembayaran Fisik & Kalibrasi
+   ========================================================================== */
+:root {
+  --book-width: 148mm;
+  --book-height: 210mm;
+  --margin-top: 10mm;
+  --margin-right: 10mm;
+  --margin-bottom: 10mm;
+  --margin-left: 10mm;
+  --offset-x: 0mm;
+  --offset-y: 0mm;
+  --font-pt: 9.5pt;
+}
+
+@page {
+  size: auto;
+  margin: 0;
+}
+
+@media print {
+  html, body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: auto !important;
+  }
+
+  .galaxy-bg,
+  .connection-banner,
+  #auth-view,
+  #app-shell,
+  #modal-overlay,
+  #toast-container {
+    display: none !important;
+  }
+
+  #print-area {
+    display: block !important;
+    width: var(--book-width);
+    min-height: var(--book-height);
+    padding-top: calc(var(--margin-top) + var(--offset-y));
+    padding-left: calc(var(--margin-left) + var(--offset-x));
+    padding-right: var(--margin-right);
+    padding-bottom: var(--margin-bottom);
+    font-family: 'Courier New', Courier, monospace;
+    font-size: var(--font-pt);
+    color: #000000;
+    box-sizing: border-box;
+  }
+
+  .book-page-break {
+    page-break-after: always;
+  }
+
+  .book-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: inherit;
+  }
+
+  .book-table th,
+  .book-table td {
+    border: 0.5pt solid #333333;
+    padding: 2mm 1.5mm;
+    vertical-align: top;
+  }
+
+  .book-table.no-border th,
+  .book-table.no-border td {
+    border-color: transparent;
+  }
+
+  .calibration-grid {
+    border: 1pt dashed #000000;
+    padding: 3mm;
+  }
+}
