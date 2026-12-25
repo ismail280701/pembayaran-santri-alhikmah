@@ -1,1 +1,140 @@
 
+/* ==========================================================================
+   responsive.css — Aturan Susunan Kartu Wajib Desktop, Tablet, dan HP
+   ========================================================================== */
+
+/* TABLET (768px - 1023px) */
+@media (max-width: 1023px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-split {
+    grid-template-columns: 1fr;
+  }
+
+  .cards-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    transform: translateX(-100%);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .mobile-only {
+    display: inline-grid;
+  }
+}
+
+/* HP (< 768px) — WAJIB GRID DUA KOLOM UNTUK KARTU STATISTIK & DAFTAR SANTRI */
+@media (max-width: 767px) {
+  .main-content {
+    padding: 0.85rem 0.75rem 5.25rem;
+  }
+
+  /* Aturan Wajib: 2 kartu sejajar dalam 1 baris, BUKAN bertumpuk 1 kolom */
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .stat-card {
+    padding: 0.85rem 0.8rem;
+  }
+
+  .stat-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 1rem;
+  }
+
+  .stat-label {
+    font-size: 0.72rem;
+  }
+
+  /* Daftar santri 2 kolom di HP */
+  .cards-grid-2,
+  .cards-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar {
+    padding: 0.6rem 0.75rem;
+  }
+
+  .hide-sm {
+    display: none !important;
+  }
+
+  /* Modal menjadi Bottom Sheet slide-up di HP */
+  .modal-overlay {
+    align-items: end;
+    padding: 0;
+  }
+
+  .modal-box {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    max-height: 88vh;
+    animation: bottomSheetUp 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  @keyframes bottomSheetUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+
+  /* Bottom Navigation HP */
+  .bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 45;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    padding: 0.35rem 0.25rem calc(0.35rem + env(safe-area-inset-bottom));
+    border-top: 1px solid rgba(212, 175, 95, 0.24);
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+    border-radius: 0;
+  }
+
+  .bottom-nav-btn {
+    border: none;
+    background: transparent;
+    color: #94A3B8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.15rem;
+    font-size: 0.68rem;
+    font-weight: 600;
+    padding: 0.35rem 0.2rem;
+    cursor: pointer;
+  }
+
+  .bottom-nav-btn.active {
+    color: var(--gold-bright);
+  }
+
+  .bottom-nav-btn .bnav-icon {
+    font-size: 1.15rem;
+    line-height: 1;
+  }
+}
